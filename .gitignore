@@ -1,0 +1,7 @@
+timetrack.db*
+backups/
+configuracao.env
+config_email.env
+fonte/node_modules/
+__pycache__/
+*.bak

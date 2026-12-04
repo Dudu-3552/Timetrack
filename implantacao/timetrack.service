@@ -1,0 +1,26 @@
+# Inicia o TimeTrack sozinho quando o servidor liga e reinicia se ele cair.
+# Copie para /etc/systemd/system/timetrack.service e rode:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now timetrack
+# Logs:  sudo journalctl -u timetrack -f      (a senha inicial do administrador aparece aqui, uma única vez)
+[Unit]
+Description=TimeTrack (controle de ponto)
+After=network.target
+
+[Service]
+User=timetrack
+Group=timetrack
+WorkingDirectory=/opt/timetrack
+ExecStart=/usr/bin/python3 /opt/timetrack/servidor.py
+Restart=always
+RestartSec=3
+UMask=0077
+# Endurecimento: o serviço só enxerga o que precisa
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/timetrack
+Environment=NAO_ABRIR=1
+
+[Install]
+WantedBy=multi-user.target
